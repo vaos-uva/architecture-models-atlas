@@ -37,3 +37,22 @@ describe("atlas UI copy", () => {
     expect(atlasUiCopy.en.mapping.xmiEyebrow).not.toBe(atlasUiCopy.ru.mapping.xmiEyebrow);
   });
 });
+
+describe("audited localization copy", () => {
+  it("keeps every audited UI key present and non-empty in both locales", () => {
+    const walk = (value: unknown, path = ""): string[] => {
+      if (typeof value === "string") return value.trim() ? [] : [path];
+      if (!value || typeof value !== "object") return [path];
+      return Object.entries(value).flatMap(([key, nested]) => walk(nested, path ? `${path}.${key}` : key));
+    };
+    expect(walk(atlasUiCopy.en)).toEqual([]);
+    expect(walk(atlasUiCopy.ru)).toEqual([]);
+    expect(Object.keys(atlasUiCopy.en)).toEqual(Object.keys(atlasUiCopy.ru));
+  });
+
+  it("translates the storage and accessibility feedback surface", () => {
+    for (const key of ["uploadFailed", "deleteFailed", "brandHome", "conceptualMap", "storageTitlePlaceholder"] as const) {
+      expect(atlasUiCopy.en[key]).not.toBe(atlasUiCopy.ru[key]);
+    }
+  });
+});

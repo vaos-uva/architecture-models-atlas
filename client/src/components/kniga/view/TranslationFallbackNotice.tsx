@@ -8,6 +8,7 @@
  */
 
 import type { TranslationResolution } from "@/components/ozco/abstract/foundation/multilingual";
+import { atlasUiCopy } from "@/components/kniga/data/ui-copy";
 
 type TranslationFallbackNoticeProps = {
   resolution: TranslationResolution;
@@ -21,9 +22,8 @@ export function TranslationFallbackNotice({ resolution, compact = false }: Trans
   const label = unavailable
     ? resolution.requestedLocale === "rus" ? "Перевод отсутствует" : "Translation unavailable"
     : resolution.requestedLocale === "rus" ? "Английский fallback" : "English fallback";
-  const description = unavailable
-    ? "This value is not available in the selected language yet."
-    : "The English value is shown while the selected-language translation is pending.";
+  const uiLocale = resolution.requestedLocale === "rus" ? "ru" : "en";
+  const description = unavailable ? atlasUiCopy[uiLocale].unavailableDescription : atlasUiCopy[uiLocale].fallbackDescription;
 
   return (
     <span

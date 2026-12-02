@@ -40,6 +40,8 @@ The sprint must improve the model without deleting, renaming, or silently transl
 - Centralized English/Russian UI copy for the top bar, navigation rail, mobile navigation, high-frequency search controls, storage feedback, and sharing/download feedback.
 - AutoDev traceability heading and accessible link titles now follow the selected UI locale.
 - Registry and comparison controls now use centralized English/Russian copy for headings, counts, filters, sort labels, accessibility names, modal metadata, kind/status labels, mapping headings, artifact-desk labels, and the XMI walkthrough.
+- Browser-local locale preference now uses the typed `kniga.ui.locale` key, accepts only `en`/`ru`, defaults safely to English when storage is missing or blocked, and persists toggle changes.
+- Localization audit covered upload/delete failures, the global runtime error screen, fallback descriptions, registry completeness tooltip, storage placeholders/actions, and primary interactive accessibility labels; all audited keys have EN/RU parity tests.
 
 ### Remaining baseline gaps
 
@@ -50,7 +52,7 @@ The sprint must improve the model without deleting, renaming, or silently transl
 - Export payloads do not yet contain the full versioned multilingual schema promised by the contracts.
 - Import → normalize → export → re-import round-trip evidence is not yet implemented.
 - Locale-aware search indexing is not yet formalized; translation fallback policy is now explicit in the multilingual contract and rendered through a reusable KNIGA notice.
-- Framework lenses, registry metadata labels, source-trail copy, and most explanatory/editorial paragraphs remain English with explicit fallback where a reviewed Russian value is not yet available.
+- Framework lenses, registry metadata labels, source-trail copy, and most explanatory/editorial paragraphs remain English with explicit fallback where a reviewed Russian value is not yet available; this remains an intentional content-localization follow-up, not an error/tooltip gap.
 
 ## 3. Target architecture
 
