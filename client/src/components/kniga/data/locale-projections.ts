@@ -11,6 +11,7 @@ import type { ArchitectureSpecification, MetamodelMapping } from "@/components/a
 import { architectureTermByLegacyId } from "@/components/architecture/instances/architecture-term-instances";
 import type { Concept } from "@/components/architecture/definitions";
 import { concepts } from "@/components/kniga/data/atlas-content";
+import { projectAtlasContent } from "@/components/kniga/data/atlas-content-locales";
 import { architectureSpecificationRegistry } from "@/components/architecture/instances/architecture-specification-registry";
 import { frameworkMetamodelMappings } from "@/components/kniga/data/atlas-content";
 import { resolveTranslation, type TranslationResolution } from "@/components/ozco/abstract/foundation/multilingual";
@@ -37,14 +38,16 @@ export type LocalizedConcept = Concept & {
 /** Additive adapter: legacy concept IDs remain the lookup key and all old fields survive. */
 export function projectConcepts(locale: AtlasLocale | UiLocale): LocalizedConcept[] {
   const normalizedLocale = toAtlasLocale(locale);
+  const localizedConcepts = projectAtlasContent(normalizedLocale === "rus" ? "ru" : "en").concepts;
   return concepts.map((concept) => {
-    const nameResolution = localizedLabel(concept.id, normalizedLocale, concept.name);
+    const projected = localizedConcepts.find((item) => item.id === concept.id) ?? concept;
+    const nameResolution = resolveTranslation({ eng: concept.name, rus: normalizedLocale === "rus" ? projected.name : "" }, normalizedLocale);
     return {
-      ...concept,
+      ...projected,
       name: nameResolution.value || concept.name,
       nameResolution,
-      shortResolution: resolveTranslation({ eng: concept.short, rus: "" }, normalizedLocale),
-      detailResolution: resolveTranslation({ eng: concept.detail, rus: "" }, normalizedLocale),
+      shortResolution: resolveTranslation({ eng: concept.short, rus: normalizedLocale === "rus" ? projected.short : "" }, normalizedLocale),
+      detailResolution: resolveTranslation({ eng: concept.detail, rus: normalizedLocale === "rus" ? projected.detail : "" }, normalizedLocale),
     };
   });
 }

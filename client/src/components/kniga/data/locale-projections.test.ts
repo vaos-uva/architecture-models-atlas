@@ -17,15 +17,15 @@ describe("KNIGA locale projections", () => {
     expect(architectureTermByLegacyId["iso-42010"].asciiAlphanumericCode).toBe("AtlasIso42010");
   });
 
-  it("projects glossary labels without changing IDs or source fields", () => {
+  it("projects glossary labels and content without changing IDs", () => {
     const english = projectConcepts("eng").find((concept) => concept.id === "viewpoint");
     const russian = projectConcepts("rus").find((concept) => concept.id === "viewpoint");
     expect(english?.name).toBe("Architecture Viewpoint");
     expect(russian?.name).toBe("Архитектурная точка зрения");
-    expect(russian?.detail).toBe(english?.detail);
+    expect(russian?.detail).toContain("Набор соглашений");
     expect(russian?.id).toBe("viewpoint");
     expect(russian?.nameResolution.status).toBe("translated");
-    expect(russian?.detailResolution.status).toBe("fallback");
+    expect(russian?.detailResolution.status).toBe("translated");
   });
 
   it("projects registry names while preserving metadata, sources, and IDs", () => {

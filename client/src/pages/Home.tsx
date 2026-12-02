@@ -51,8 +51,9 @@ import { atlasAutoDevItems, readAutoDevHistory, seedAutoDevHistory, writeAutoDev
 import { getCatalogStats } from "@/components/architecture/models/architecture-taxonomy";
 import type { Concept, Edition, GeneralizedNode, MetamodelMapping, RegistrySortDirection, RegistrySortKey } from "@/components/architecture/definitions";
 import {
-  archiMateLayers, architectureRoleLenses, artifactExamples, c4Levels, chartData, concepts, dragon1Packages, editions, generalizedLevels, generalizedNodes, generalizedRelations, mappingRows, mdaStages, modelTheoryLenses, mofLayers, togafContentObjects, togafSteps, xmiSteps,
+  chartData,
 } from "@/components/kniga/data/atlas-content";
+import { projectAtlasContent } from "@/components/kniga/data/atlas-content-locales";
 import { projectArchitectureRegistry, projectConcepts, projectFrameworkMetamodelMappings, type LocalizedArchitectureSpecification } from "@/components/kniga/data/locale-projections";
 import { formatTranslationPercentage, measureRegistryTranslationCompleteness } from "@/components/kniga/data/translation-metrics";
 import { readBrowserLocalePreference, writeBrowserLocalePreference } from "@/components/kniga/data/locale-preference";
@@ -149,6 +150,8 @@ export default function Home() {
   const copy = atlasUiCopy[locale];
   const registryCopy = copy.registry;
   const mappingCopy = copy.mapping;
+  const localizedContent = useMemo(() => projectAtlasContent(locale), [locale]);
+  const { archiMateLayers, architectureRoleLenses, artifactExamples, c4Levels, concepts, dragon1Packages, editions, generalizedLevels, generalizedNodes, generalizedRelations, mappingRows, mdaStages, modelTheoryLenses, mofLayers, togafContentObjects, togafSteps, xmiSteps } = localizedContent;
 
   const changeLocale = (nextLocale: Locale) => {
     setLocale(nextLocale);
@@ -331,17 +334,17 @@ export default function Home() {
             <div className="hero-image" />
             <div className="hero-overlay" />
             <div className="hero-content">
-              <div className="hero-kicker"><span className="orange-rule" /> A visual guide to architecture description</div>
-              <h1>Make the <i>architecture</i><br />of the model visible.</h1>
-              <p className="hero-deck">A field guide to architecture description, software zoom, metamodeling, and enterprise architecture—what the terms mean, how they connect, and where each lens is useful.</p>
-              <div className="hero-actions"><button className="hero-cta" onClick={() => scrollToId("core")}>Explore the model <ArrowDownRight size={17} /></button><span className="hero-source">Research based on three published editions<br /><b>2000 · 2011 · 2022</b></span></div>
+              <div className="hero-kicker"><span className="orange-rule" /> {copy.heroKicker}</div>
+              <h1 dangerouslySetInnerHTML={{ __html: copy.heroTitle }} />
+              <p className="hero-deck">{copy.heroDeck}</p>
+              <div className="hero-actions"><button className="hero-cta" onClick={() => scrollToId("core")}>{copy.heroCta} <ArrowDownRight size={17} /></button><span className="hero-source">{copy.heroSource}<br /><b>2000 · 2011 · 2022</b></span></div>
             </div>
             <div className="hero-stamp"><span>ATLAS</span><strong>01</strong><small>MODEL / TRACE</small></div>
           </section>
 
           <section className="intro-band">
-            <div className="intro-lead"><span className="section-number">01</span><div><div className="eyebrow">ORIENTATION</div><h2>A standard for expressing architecture—not prescribing it.</h2></div></div>
-            <div className="intro-copy"><p>ISO/IEC/IEEE 42010 establishes requirements for the <strong>structure and expression</strong> of an Architecture Description (AD). It distinguishes an entity’s architecture from the AD that expresses it, and leaves the choice of process, tool, notation, and media open.</p><a href="#sources" className="inline-link">Read the source trail <ChevronRight size={15} /></a></div>
+            <div className="intro-lead"><span className="section-number">01</span><div><div className="eyebrow">{copy.orientationEyebrow}</div><h2>{copy.orientationTitle}</h2></div></div>
+            <div className="intro-copy"><p>{copy.orientationBody}</p><a href="#sources" className="inline-link">{copy.sourceTrailLink} <ChevronRight size={15} /></a></div>
           </section>
 
           <section className="stat-strip" aria-label={copy.atAGlance}>
